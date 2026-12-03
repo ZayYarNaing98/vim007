@@ -53,6 +53,7 @@ ${lessons
 
 - [Home](${SITE}/): lesson list with completion status
 - [Progress](${SITE}/progress): per-skill proficiency and practice suggestions
+- [Vim Quiz](https://quiz.zayarnaing.com): companion app with quizzes on these lessons, played alone or live in a group
 
 ## Agent interface (all public, read-only, no auth)
 

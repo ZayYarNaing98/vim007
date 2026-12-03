@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { getLesson, lessons } from "../lessons";
 import type { CursorPos } from "../lessons/types";
 import { checkGoal } from "../engine/goalChecker";
+import { quizForLesson } from "../quiz";
 import { useAppStore } from "../store/useAppStore";
 import { VimEditor, type VimMode } from "../components/VimEditor";
 import { VimStatusBar } from "../components/VimStatusBar";
@@ -143,6 +144,7 @@ export function LessonPage() {
   }
 
   if (finished) {
+    const quiz = quizForLesson(lesson.slug);
     return (
       <div className="page">
         <div className="lesson-complete">
@@ -174,6 +176,17 @@ export function LessonPage() {
               </button>
             )}
           </div>
+          {quiz && (
+            <div className="quiz-card">
+              <div>
+                <h2>Remember it without the hints?</h2>
+                <p>Take the 10-question {quiz.title} quiz.</p>
+              </div>
+              <a href={quiz.url} className="btn btn-primary">
+                Take the quiz
+              </a>
+            </div>
+          )}
         </div>
       </div>
     );

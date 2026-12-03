@@ -39,6 +39,10 @@ src/
 └── pages/        Home (lesson list), Lesson (the tutor), Progress
 ```
 
+## Vim Quiz
+
+[Vim Quiz](https://quiz.zayarnaing.com) ([source](https://github.com/ZayYarNaing98/vim-quiz)) is the companion quiz app. Finishing a lesson links to the quiz that covers it, and wrong answers there link back to `/lesson/<slug>`. The links are in `src/quiz.ts`, so add each new lesson to a quiz there, and don't change a lesson's slug without updating `packs.ts` in Vim Quiz.
+
 ## Adding a lesson
 
 Create `src/lessons/NN-name.json` following the schema in `src/lessons/types.ts`, then register it in `src/lessons/index.ts`. Verify `goal.cursor` positions by playing the exercise yourself — Vim's normal-mode cursor sits *on* a character.
