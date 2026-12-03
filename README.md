@@ -17,6 +17,7 @@ Built from the implementation guide in `../documents/vim-typetutor-implementatio
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # production build in dist/
+npm test         # typing tutor tests
 ```
 
 ## How it works
@@ -36,8 +37,23 @@ src/
 ├── lessons/      lesson JSON files + types + index
 ├── storage/      ProgressStorage interface + localStorage implementation
 ├── store/        Zustand store
-└── pages/        Home (lesson list), Lesson (the tutor), Progress
+├── typing/       typing drills
+└── pages/        Home (lesson list), Lesson (the tutor), Typing, Progress
 ```
+
+## Typing tutor
+
+`/typing` has touch-typing drills, from the home row to Vim commands, shell lines and code. `i` starts and `Esc` pauses, as in Vim. A wrong key is counted and the cursor waits for the right one. Only runs with at least 95% accuracy set a best speed.
+
+| Level | Text | Goal | On-screen keyboard |
+| --- | --- | --- | --- |
+| Beginner | Keyboard rows, short words | 15 WPM | Always |
+| Intermediate | Sentences, symbols, Vim commands | 25 WPM | After a wrong key |
+| Advanced | Shell, code, patterns, paragraphs | 40 WPM | Never |
+
+A drill is passed by one run that reaches the goal with at least 95% accuracy. All levels are open from the start.
+
+The levels and drills are in `src/typing/drills.json` and the rules in `src/engine/typing.ts`, tested with `npm test` (Node 22.18 or later). The on-screen keyboard shows the US layout.
 
 ## Vim Quiz
 

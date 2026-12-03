@@ -1,9 +1,10 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { lessons } from "../lessons";
 import { useAppStore } from "../store/useAppStore";
 
 export function ProgressPage() {
-  const { completed, skills, totalAttempts, refresh } = useAppStore();
+  const { completed, skills, totalAttempts, typingResults, refresh } = useAppStore();
 
   useEffect(() => {
     void refresh();
@@ -11,6 +12,8 @@ export function ProgressPage() {
 
   const totalExercises = lessons.reduce((sum, l) => sum + l.exercises.length, 0);
   const weakest = skills[0];
+  const recent = typingResults.slice(-10);
+  const average = (values: number[]) => Math.round(values.reduce((a, b) => a + b, 0) / values.length);
 
   return (
     <div className="page">
@@ -50,6 +53,29 @@ export function ProgressPage() {
               💡 Practice next: <strong>{weakest.category}</strong>
             </p>
           )}
+        </>
+      )}
+
+      <h2>Typing</h2>
+      {recent.length === 0 ? (
+        <p className="muted">
+          No typing results yet. <Link to="/typing">Open the typing tutor</Link>
+        </p>
+      ) : (
+        <>
+          <div className="stats-row">
+            <div className="stat-card">
+              <div className="stat-value">{average(recent.map((r) => r.wpm))}</div>
+              <div className="stat-label">words per minute</div>
+            </div>
+            <div className="stat-card">
+              <div className="stat-value">{average(recent.map((r) => r.accuracy))}%</div>
+              <div className="stat-label">accuracy</div>
+            </div>
+          </div>
+          <p className="muted">
+            {recent.length === 1 ? "From your last run." : `Average of your last ${recent.length} runs.`}
+          </p>
         </>
       )}
     </div>

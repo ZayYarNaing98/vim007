@@ -39,8 +39,9 @@ async function assetJson(env, origin, path) {
 function markdownPathFor(pathname) {
   if (pathname === "/") return "/md/index.md";
   if (pathname === "/progress") return "/md/progress.md";
-  const m = pathname.match(/^\/lesson\/([\w-]+)\/?$/);
-  return m ? `/md/lesson/${m[1]}.md` : null;
+  if (pathname === "/typing") return "/md/typing.md";
+  const m = pathname.match(/^\/(lesson|typing)\/([\w-]+)\/?$/);
+  return m ? `/md/${m[1]}/${m[2]}.md` : null;
 }
 
 /* ---------- JSON API ---------- */

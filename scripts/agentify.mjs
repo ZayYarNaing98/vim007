@@ -16,11 +16,19 @@ const lessons = readdirSync(join(root, "src/lessons"))
   .map((f) => JSON.parse(readFileSync(join(root, "src/lessons", f), "utf8")))
   .sort((a, b) => a.order - b.order);
 
+const { levels, drills } = JSON.parse(readFileSync(join(root, "src/typing/drills.json"), "utf8"));
+
 const totalExercises = lessons.reduce((n, l) => n + l.exercises.length, 0);
 const description = `Learn Vim in your browser with a real editor: ${lessons.length} lessons and ${totalExercises} hands-on exercises with instant feedback, keystroke-efficiency ranks, and progress tracking. Free, no signup, no backend.`;
 
 /* ---------- sitemap.xml ---------- */
-const urls = ["/", "/progress", ...lessons.map((l) => `/lesson/${l.slug}`)];
+const urls = [
+  "/",
+  "/typing",
+  "/progress",
+  ...lessons.map((l) => `/lesson/${l.slug}`),
+  ...drills.map((d) => `/typing/${d.slug}`),
+];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}
@@ -52,6 +60,7 @@ ${lessons
 ## Pages
 
 - [Home](${SITE}/): lesson list with completion status
+- [Typing tutor](${SITE}/typing): ${drills.length} touch-typing drills in ${levels.length} levels, from the home row to Vim commands, shell lines and code
 - [Progress](${SITE}/progress): per-skill proficiency and practice suggestions
 - [Vim Quiz](https://quiz.zayarnaing.com): companion app with free public quizzes on these lessons
 
@@ -76,6 +85,25 @@ writeFileSync(
   join(dist, "md/progress.md"),
   `# Vim TypeTutor — Progress\n\nProgress is stored locally in the visitor's browser (localStorage); there is no server-side account. The Progress page shows per-skill proficiency with daily decay, and suggests what to practice next.\n\n[Open the app](${SITE}/progress)\n`
 );
+mkdirSync(join(dist, "md/typing"), { recursive: true });
+writeFileSync(
+  join(dist, "md/typing.md"),
+  `# Vim TypeTutor — Typing tutor\n\nTouch-typing drills that measure words per minute and accuracy. Press i to type and Esc to pause, as in Vim.\n\nTo pass a drill, reach its level's speed with at least 95% accuracy.\n\n${levels
+    .map(
+      (l, i) =>
+        `## Level ${i + 1}: ${l.title} (${l.goalWpm} WPM)\n\n${l.summary}\n\n${drills
+          .filter((d) => d.level === l.id)
+          .map((d) => `- [${d.title}](${SITE}/typing/${d.slug}): ${d.summary}`)
+          .join("\n")}`
+    )
+    .join("\n\n")}\n`
+);
+for (const d of drills) {
+  writeFileSync(
+    join(dist, "md/typing", `${d.slug}.md`),
+    `# Typing drill: ${d.title}\n\n> ${d.summary}\n\nLevel: ${levels.find((l) => l.id === d.level).title}. Each run picks ${d.count} of these at random:\n\n\`\`\`text\n${d.items.join("\n")}\n\`\`\`\n\n[Type this drill](${SITE}/typing/${d.slug})\n`
+  );
+}
 for (const l of lessons) {
   const core = l.exercises.filter((e) => !e.practice);
   const practice = l.exercises.filter((e) => e.practice);
@@ -268,7 +296,7 @@ Streamable-HTTP MCP endpoint at \`${SITE}/mcp\` with tools \`list_lessons\` and
 
 ## Markdown content negotiation
 
-Request any page (\`/\`, \`/progress\`, \`/lesson/{slug}\`) with
+Request any page (\`/\`, \`/progress\`, \`/lesson/{slug}\`, \`/typing\`, \`/typing/{slug}\`) with
 \`Accept: text/markdown\` to receive a Markdown rendition instead of the HTML
 SPA. A site overview also lives at \`${SITE}/llms.txt\`.
 
@@ -394,7 +422,7 @@ ${lessons
   )
   .join("\n")}
       </ul>
-      <p><a href="/progress">Your progress</a> · <a href="https://github.com/ZayYarNaing98/vim007">Source on GitHub</a></p>
+      <p><a href="/typing">Typing tutor</a> · <a href="/progress">Your progress</a> · <a href="https://github.com/ZayYarNaing98/vim007">Source on GitHub</a></p>
     </div>`;
 
 const indexPath = join(dist, "index.html");
@@ -409,5 +437,5 @@ html = html.replace(marker, `<div id="root">${staticHome}</div>`);
 writeFileSync(indexPath, html);
 
 console.log(
-  `agentify: sitemap.xml (${urls.length} urls), llms.txt, ${lessons.length + 2} markdown pages, JSON-LD + static home injected`
+  `agentify: sitemap.xml (${urls.length} urls), llms.txt, ${lessons.length + drills.length + 3} markdown pages, JSON-LD + static home injected`
 );

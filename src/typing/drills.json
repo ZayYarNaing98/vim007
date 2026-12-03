@@ -1,0 +1,223 @@
+{
+  "levels": [
+    {
+      "id": "beginner",
+      "title": "Beginner",
+      "goalWpm": 15,
+      "guide": "always",
+      "summary": "Learn where the keys are. The keyboard shows every next key and finger."
+    },
+    {
+      "id": "intermediate",
+      "title": "Intermediate",
+      "goalWpm": 25,
+      "guide": "after-mistake",
+      "summary": "Add numbers, symbols and Vim commands. The keyboard appears only after a wrong key."
+    },
+    {
+      "id": "advanced",
+      "title": "Advanced",
+      "goalWpm": 40,
+      "guide": "never",
+      "summary": "Type real shell lines, code and patterns from memory, with no keyboard to help."
+    }
+  ],
+  "drills": [
+    {
+      "slug": "home-row",
+      "title": "Home row",
+      "level": "beginner",
+      "summary": "Where your fingers rest, and where h j k l live.",
+      "separator": " ",
+      "count": 22,
+      "items": ["hjkl", "jk", "kj", "lh", "jjj", "kkk", "ask", "dad", "sad", "fall", "hall", "glad", "flask", "half", "shall", "dash", "flag", "hash", "gas", "lad", "salad", "glass", "flash", "slash", "adds", "lags", "jag", "halls", "falls", "gash"]
+    },
+    {
+      "slug": "top-row",
+      "title": "Top row",
+      "level": "beginner",
+      "summary": "Reach up from the home row and come straight back.",
+      "separator": " ",
+      "count": 20,
+      "items": ["write", "quit", "type", "query", "your", "just", "wire", "word", "line", "edit", "true", "file", "route", "put", "yank", "power", "quiet", "repeat", "regular", "pipe", "shift", "tree", "further", "support", "reply", "output", "export", "poetry", "pair", "split"]
+    },
+    {
+      "slug": "bottom-row",
+      "title": "Bottom row",
+      "level": "beginner",
+      "summary": "The awkward reaches: z x c v b n m.",
+      "separator": " ",
+      "count": 20,
+      "items": ["zoom", "next", "move", "vim", "buffer", "macro", "column", "visual", "block", "cabin", "mix", "zebra", "number", "combine", "exact", "voice", "box", "cancel", "maximum", "verb", "bronze", "invoke", "convex", "bench", "click", "nvim", "bzip", "command", "recent", "minimum"]
+    },
+    {
+      "slug": "first-words",
+      "title": "First words",
+      "level": "beginner",
+      "summary": "Short everyday words from the whole keyboard.",
+      "separator": " ",
+      "count": 18,
+      "items": ["the", "and", "you", "can", "now", "how", "see", "use", "one", "way", "new", "all", "top", "end", "go", "up", "down", "left", "right", "home", "find", "keep", "back", "text", "file", "save", "open", "copy", "move", "undo", "word", "line", "page", "key", "job", "quick", "brown", "fox"]
+    },
+    {
+      "slug": "sentences",
+      "title": "Sentences",
+      "level": "intermediate",
+      "summary": "Plain prose, for building steady speed.",
+      "separator": " ",
+      "count": 3,
+      "items": [
+        "Most of your time in an editor goes into reading and changing text, not typing new text.",
+        "Keep your fingers on the home row and let the small motions do the work.",
+        "A good edit is one you can repeat with a single dot.",
+        "Accuracy comes first, because every mistake costs more time than a slow key.",
+        "Press Escape as soon as you stop typing, and Normal mode becomes your resting place.",
+        "Commands read like short sentences: delete a word, change inside quotes, yank a paragraph.",
+        "Practise for ten minutes a day, and the keys will fade from your mind.",
+        "Look at the screen, not at your hands."
+      ]
+    },
+    {
+      "slug": "numbers-symbols",
+      "title": "Numbers and symbols",
+      "level": "intermediate",
+      "summary": "The keys code and Vim both lean on.",
+      "separator": " ",
+      "count": 18,
+      "items": ["()", "{}", "[]", "<>", "\"\"", "''", "$0", "^$", "%", "#42", "&&", "||", "!=", "==", "+=", "->", "=>", "/*", "*/", "~/", "../", "@a", "\"0", "a_b", "x-1", "3.14", "8080", "1024", "127", "50%", "a;b", "`x`", "\\n", "?:"]
+    },
+    {
+      "slug": "vim-motions",
+      "title": "Vim motions",
+      "level": "intermediate",
+      "summary": "Type the motions until they need no thought.",
+      "separator": " ",
+      "count": 20,
+      "items": ["w", "b", "e", "ge", "W", "B", "E", "0", "^", "$", "gg", "G", "f(", "t;", "F\"", "T,", "{", "}", "%", "5j", "3w", "10k", "42G", "H", "M", "L", "n", "N", "*", "#", "/foo", "?bar", "''", "`a", "g_"]
+    },
+    {
+      "slug": "vim-edits",
+      "title": "Operators and text objects",
+      "level": "intermediate",
+      "summary": "ciw, da( and friends, as your fingers will meet them.",
+      "separator": " ",
+      "count": 18,
+      "items": ["dw", "dd", "D", "cw", "cc", "C", "yy", "p", "P", "x", "ciw", "daw", "yiw", "ci\"", "di(", "ca{", "ya[", "dit", "cat", "dap", "yip", "3dd", "d2w", "c3w", "dt)", "ct,", "df;", "gUiw", "guu", "g~w", ">>", "<<", "=ip", "vip", "viw", "qa", "@a", "@@", "\"ayy", "\"ap", "J", "rx"]
+    },
+    {
+      "slug": "ex-commands",
+      "title": "Command line",
+      "level": "intermediate",
+      "summary": "Saving, splitting and replacing, one line at a time.",
+      "separator": "\n",
+      "count": 7,
+      "items": [
+        ":w",
+        ":wq",
+        ":q!",
+        ":x",
+        ":e src/main.ts",
+        ":vsplit README.md",
+        ":split",
+        ":%s/old/new/g",
+        ":%s/foo/bar/gc",
+        ":s/cat/dog/",
+        ":g/TODO/d",
+        ":v/error/d",
+        ":set number",
+        ":set relativenumber",
+        ":set ignorecase smartcase",
+        ":10,20d",
+        ":5,8m 0",
+        ":%!sort",
+        ":r !date",
+        ":help text-objects",
+        ":bnext",
+        ":ls",
+        ":nohlsearch",
+        ":'<,'>normal A;",
+        ":earlier 5m"
+      ]
+    },
+    {
+      "slug": "shell",
+      "title": "Shell commands",
+      "level": "advanced",
+      "summary": "Pipes, flags and paths from everyday Linux work.",
+      "separator": "\n",
+      "count": 5,
+      "items": [
+        "ls -la ~/projects",
+        "grep -rn \"TODO\" src/",
+        "find . -name \"*.log\" -delete",
+        "git commit -m \"Fix the typo\"",
+        "git log --oneline | head -20",
+        "tail -f /var/log/syslog",
+        "chmod 755 deploy.sh",
+        "ps aux | grep nginx",
+        "tar -xzf backup.tar.gz",
+        "ssh user@example.com",
+        "du -sh * | sort -h",
+        "sed -i 's/foo/bar/g' notes.txt",
+        "cat data.csv | cut -d, -f2 | sort | uniq -c",
+        "export EDITOR=vim",
+        "echo $PATH",
+        "mkdir -p src/{lib,bin}"
+      ]
+    },
+    {
+      "slug": "code",
+      "title": "Code",
+      "level": "advanced",
+      "summary": "Whole functions. Indentation is filled in for you.",
+      "separator": "\n",
+      "count": 1,
+      "items": [
+        "function sum(numbers) {\n  let total = 0;\n  for (const n of numbers) {\n    total += n;\n  }\n  return total;\n}",
+        "def count_words(path):\n    with open(path) as f:\n        words = f.read().split()\n    return len(words)",
+        "const names = users\n  .filter((u) => u.active)\n  .map((u) => u.name.trim())\n  .sort();",
+        "for file in *.txt; do\n  if [ -s \"$file\" ]; then\n    wc -l \"$file\"\n  fi\ndone",
+        "int max(int a, int b) {\n    if (a > b) {\n        return a;\n    }\n    return b;\n}",
+        "set number\nset expandtab\nset shiftwidth=2\nlet mapleader = \" \"\nnnoremap <leader>w :w<CR>"
+      ]
+    },
+    {
+      "slug": "patterns",
+      "title": "Search and replace patterns",
+      "level": "advanced",
+      "summary": "Vim regular expressions, where every symbol counts.",
+      "separator": "\n",
+      "count": 5,
+      "items": [
+        "/\\<word\\>",
+        "/\\v(foo|bar)\\d+",
+        "/^\\s*$",
+        "?TODO\\c",
+        ":%s/\\s\\+$//e",
+        ":%s/\\<old\\>/new/gc",
+        ":%s/\\v(\\w+), (\\w+)/\\2 \\1/",
+        ":%s/^/# /",
+        ":%s/,/\\r/g",
+        ":g/^$/d",
+        ":g/pattern/t$",
+        ":g!/keep/d",
+        ":%s/\\d\\+/\\=submatch(0)+1/g",
+        ":'a,'bs/{/[/g"
+      ]
+    },
+    {
+      "slug": "paragraphs",
+      "title": "Paragraphs",
+      "level": "advanced",
+      "summary": "Long text with capitals, quotes and numbers. Keep your rhythm.",
+      "separator": " ",
+      "count": 1,
+      "items": [
+        "Vim means \"Vi IMproved\". Its first public release came in 1991, and it grew out of vi, which Bill Joy wrote in 1976. That is why h, j, k and l still move the cursor: the arrows were printed on those keys of his terminal.",
+        "An operator says what to do, and a motion says where. Type d, then w, and a word is gone; type c, then i, then a quote, and you are rewriting a string. Learn 5 operators and 10 motions, and you know 50 commands.",
+        "Don't hold down j to reach line 120. Type 120G, or search for a word you can see there. If you press the same key more than 3 times, Vim probably has a shorter way, and it's worth 1 minute to look it up with :help.",
+        "Good typists aren't in a hurry. They press each key once, at an even pace, and they rarely go back. If your accuracy drops below 95%, slow down for a minute: \"slow is smooth, and smooth is fast\"."
+      ]
+    }
+  ]
+}

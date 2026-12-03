@@ -1,8 +1,9 @@
-import type { Attempt, ProgressStorage } from "./storage";
+import type { Attempt, ProgressStorage, TypingResult } from "./storage";
 
 const KEY = "vim-typetutor:v1";
 
-type StoredData = { attempts: Attempt[] };
+// `typing` is missing in data saved before the typing tutor existed.
+type StoredData = { attempts: Attempt[]; typing?: TypingResult[] };
 
 function load(): StoredData {
   try {
@@ -38,5 +39,15 @@ export const localProgressStorage: ProgressStorage = {
       if (a.success) done.add(a.exerciseId);
     }
     return [...done];
+  },
+
+  async saveTypingResult(result: TypingResult) {
+    const data = load();
+    data.typing = [...(data.typing ?? []), result];
+    save(data);
+  },
+
+  async getTypingResults() {
+    return load().typing ?? [];
   },
 };

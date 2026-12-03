@@ -3,6 +3,7 @@ import { BrowserRouter, NavLink, Route, Routes, useLocation, useParams } from "r
 import { HomePage } from "./pages/Home";
 import { LessonPage } from "./pages/Lesson";
 import { ProgressPage } from "./pages/Progress";
+import { TypingDrillPage, TypingPage } from "./pages/Typing";
 import { LessonSidebar } from "./components/LessonSidebar";
 import { QUIZ_URL } from "./quiz";
 import { useThemeStore } from "./store/useThemeStore";
@@ -50,8 +51,9 @@ function Shell() {
             <NavLink to="/" end className={({ isActive }) => (isActive || onLesson ? "active" : "")}>
               Lessons
             </NavLink>
-            <NavLink to="/progress">Progress</NavLink>
+            <NavLink to="/typing">Typing</NavLink>
             <a href={QUIZ_URL}>Quiz</a>
+            <NavLink to="/progress">Progress</NavLink>
           </nav>
           <div className="header-right">
             <button
@@ -85,6 +87,8 @@ function Shell() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/lesson/:slug" element={<LessonRoute />} />
+            <Route path="/typing" element={<TypingPage />} />
+            <Route path="/typing/:slug" element={<TypingDrillPage />} />
             <Route path="/progress" element={<ProgressPage />} />
           </Routes>
         </main>
