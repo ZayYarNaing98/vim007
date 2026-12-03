@@ -236,6 +236,7 @@ export function LessonPage() {
           initialCursor={exercise.initialCursor}
           allowedKeys={exercise.allowedKeys}
           disabled={solved}
+          touchKeys={["Esc", ...lesson.keys.filter((k) => /^Ctrl-[a-z]$/.test(k))]}
           onStateChange={handleStateChange}
           onKeystroke={handleKeystroke}
           onModeChange={handleModeChange}

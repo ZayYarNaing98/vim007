@@ -126,6 +126,12 @@ code {
   white-space: pre;
 }
 
+code {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 kbd {
   margin: 0 0.15em;
 }
@@ -894,6 +900,26 @@ main {
   color: var(--text-muted);
 }
 
+/* Keys a phone keyboard lacks. */
+.touch-keys {
+  display: none;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .touch-keys {
+    display: flex;
+  }
+
+  .touch-keys .btn {
+    min-width: 4rem;
+    min-height: 2.75rem;
+    background: var(--kbd-bg);
+    color: var(--kbd-text);
+  }
+}
+
 /* ---------- feedback overlay ---------- */
 
 .feedback-overlay {
@@ -1256,6 +1282,15 @@ main {
 /* ---------- responsive ---------- */
 
 @media (max-width: 1023px) {
+  /* The menu takes the space the logo leaves, so they never overlap. */
+  .app-header-inner {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .main-nav {
+    justify-content: center;
+  }
+
   .menu-toggle {
     display: inline-flex;
   }
@@ -1377,23 +1412,39 @@ main {
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .brand-name {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Lessons also have the list button, and the Lessons link leads to the same page. */
+  .menu-toggle + .brand {
     display: none;
   }
 
   .app-header-inner {
-    grid-template-columns: auto 1fr auto;
+    padding: 0 0.75rem;
   }
 
   .main-nav {
-    justify-content: center;
+    justify-content: space-evenly;
     gap: 0;
   }
 
   .main-nav a {
-    padding: 0 0.45rem;
+    padding: 0 0.15rem;
     font-size: 0.8rem;
+  }
+
+  .main-nav a.active::after {
+    left: 0;
+    right: 0;
+  }
+
+  .icon-btn {
+    width: 2.25rem;
   }
 
   .lesson-card {
