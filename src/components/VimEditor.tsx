@@ -14,6 +14,8 @@ type Props = {
   initialCursor: CursorPos;
   allowedKeys?: string[];
   disabled?: boolean;
+  /** Keys offered as buttons on touch screens, such as "Esc" and "Ctrl-r". */
+  touchKeys: string[];
   onStateChange: (buffer: string, cursor: CursorPos) => void;
   onKeystroke: (key: string) => void;
   onModeChange: (mode: VimMode) => void;
@@ -23,12 +25,44 @@ type Props = {
 const MODIFIER_KEYS = new Set(["Shift", "Control", "Alt", "Meta", "CapsLock"]);
 // Escape must always work so users can never get stuck in Insert mode.
 const ALWAYS_ALLOWED = new Set(["Escape"]);
+// What phone keyboards report instead of the key; the character follows as text input.
+const UNKNOWN_KEYS = new Set(["Unidentified", "Process"]);
+
+/** Make a phone keyboard drop the word it is building, so it is not sent again with the next key. */
+function endComposition(view: EditorView) {
+  view.contentDOM.blur();
+  view.focus();
+}
+
+/** The input of Vim's `/` and `:` prompt, when it is open. */
+function promptOf(view: EditorView) {
+  return view.dom.querySelector<HTMLInputElement>(".cm-panels input");
+}
+
+/** Press a key in the editor, or in Vim's `/` and `:` prompt when that is open. */
+function pressKey(view: EditorView, label: string) {
+  const ctrl = label.startsWith("Ctrl-");
+  const key = label === "Esc" ? "Escape" : label.slice("Ctrl-".length);
+  const prompt = promptOf(view);
+  if (!prompt && view.composing) endComposition(view);
+  const event = new KeyboardEvent("keydown", {
+    key,
+    code: ctrl ? `Key${key.toUpperCase()}` : key,
+    keyCode: ctrl ? key.toUpperCase().charCodeAt(0) : 27,
+    ctrlKey: ctrl,
+    bubbles: true,
+    cancelable: true,
+  });
+  (prompt ?? view.contentDOM).dispatchEvent(event);
+  if (!prompt) view.focus();
+}
 
 export function VimEditor({
   initialCode,
   initialCursor,
   allowedKeys,
   disabled = false,
+  touchKeys,
   onStateChange,
   onKeystroke,
   onModeChange,
@@ -37,6 +71,9 @@ export function VimEditor({
   const theme = useThemeStore((s) => s.theme);
   const callbacksRef = useRef({ onKeystroke, onBlockedKey, allowedKeys, disabled });
   callbacksRef.current = { onKeystroke, onBlockedKey, allowedKeys, disabled };
+
+  // The last keydown did not name its key, so the next text input is the keystroke.
+  const unknownKeyRef = useRef(false);
 
   const extensions = useMemo(
     () => [
@@ -51,10 +88,12 @@ export function VimEditor({
               event.preventDefault();
             }
             if (MODIFIER_KEYS.has(event.key)) return false;
+            unknownKeyRef.current = UNKNOWN_KEYS.has(event.key);
             if (disabled) {
               event.preventDefault();
               return true;
             }
+            if (unknownKeyRef.current) return false;
             if (
               allowedKeys &&
               !allowedKeys.includes(event.key) &&
@@ -69,7 +108,27 @@ export function VimEditor({
           },
         })
       ),
-      vim(), // must come before other keymaps
+      // The same filter for phone keyboards, also before Vim.
+      Prec.highest(
+        EditorView.inputHandler.of((view, _from, _to, text) => {
+          if (!unknownKeyRef.current) return false;
+          const { onKeystroke, onBlockedKey, allowedKeys, disabled } = callbacksRef.current;
+          if (disabled) return true;
+          const blocked = [...text].find((char) => allowedKeys && !allowedKeys.includes(char));
+          if (blocked !== undefined) {
+            onBlockedKey(blocked);
+            endComposition(view);
+            return true;
+          }
+          for (const char of text) onKeystroke(char);
+          // Vim ends the composition by focusing the editor, also when the key opened its prompt.
+          setTimeout(() => promptOf(view)?.focus());
+          return false;
+        })
+      ),
+      // Before the default keymaps, which would take Ctrl-a (select all) and the
+      // first Esc after a block edit (drop the extra cursors).
+      Prec.high(vim()),
       javascript(),
     ],
     []
@@ -158,6 +217,25 @@ export function VimEditor({
           autocompletion: false,
         }}
       />
+      <div className="touch-keys">
+        {touchKeys.map((label) => (
+          <button
+            key={label}
+            type="button"
+            className="btn"
+            disabled={disabled}
+            // Keep the focus in the editor, so the phone's keyboard stays open.
+            onPointerDown={(e) => e.preventDefault()}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => {
+              const view = editorRef.current?.view;
+              if (view) pressKey(view, label);
+            }}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

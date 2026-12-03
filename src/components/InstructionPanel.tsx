@@ -1,14 +1,11 @@
 import { useState, type ReactNode } from "react";
+import { splitCode } from "../engine/instruction";
 import type { Exercise } from "../lessons/types";
 
 /** Render `code` spans inside instruction text. */
 export function renderInstruction(text: string): ReactNode[] {
-  return text.split(/(`[^`]+`)/g).map((part, i) =>
-    part.startsWith("`") && part.endsWith("`") ? (
-      <code key={i}>{part.slice(1, -1)}</code>
-    ) : (
-      <span key={i}>{part}</span>
-    )
+  return splitCode(text).map((part, i) =>
+    i % 2 === 1 ? <code key={i}>{part}</code> : <span key={i}>{part}</span>
   );
 }
 

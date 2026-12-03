@@ -41,6 +41,10 @@ src/
 └── pages/        Home (lesson list), Lesson (the tutor), Typing, Progress
 ```
 
+## Phones
+
+Touch screens get buttons under the editor for keys a phone keyboard lacks: `Esc`, and any `Ctrl` key the lesson teaches. Android keyboards do not name the key in `keydown`, so `VimEditor` also filters and counts text input.
+
 ## Typing tutor
 
 `/typing` has touch-typing drills, from the home row to Vim commands, shell lines and code. `i` starts and `Esc` pauses, as in Vim. A wrong key is counted and the cursor waits for the right one. Only runs with at least 95% accuracy set a best speed.
