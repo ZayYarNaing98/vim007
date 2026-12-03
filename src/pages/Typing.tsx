@@ -3,15 +3,17 @@ import { Link, useParams } from "react-router-dom";
 import { KeyboardGuide } from "../components/KeyboardGuide";
 import {
   TARGET_ACCURACY,
+  bestWpm,
   hardestKeys,
   isFinished,
+  isPassed,
   pause,
   startSession,
   typeChar,
   typingStats,
 } from "../engine/typing";
 import { useAppStore } from "../store/useAppStore";
-import { type Drill, drillGroups, drillText, drills, getDrill } from "../typing";
+import { type Drill, drillText, drills, getDrill, levelOf, levels } from "../typing";
 
 export function TypingPage() {
   const results = useAppStore((s) => s.typingResults);
@@ -26,39 +28,47 @@ export function TypingPage() {
       <div className="hero">
         <h1>Typing tutor</h1>
         <p className="hero-sub">
-          Vim rewards fingers that know the keyboard. Start with the rows, then type real Vim
-          commands, shell lines and code. Reach {TARGET_ACCURACY}% accuracy before you chase speed.
+          Vim rewards fingers that know the keyboard. Pick the level that fits you. To pass a drill,
+          reach the level's speed with at least {TARGET_ACCURACY}% accuracy.
         </p>
       </div>
-      {drillGroups.map((group) => (
-        <section key={group} className="drill-group">
-          <h2>{group}</h2>
-          <div className="lesson-grid">
-            {drills
-              .filter((d) => d.group === group)
-              .map((d) => {
-                const best = bestWpm(results.filter((r) => r.drill === d.slug));
+      {levels.map((level, i) => {
+        const levelDrills = drills.filter((d) => d.level === level.id);
+        const resultsOf = (d: Drill) => results.filter((r) => r.drill === d.slug);
+        const passed = levelDrills.filter((d) => isPassed(resultsOf(d), level.goalWpm)).length;
+        return (
+          <section key={level.id} className="drill-level" aria-labelledby={`level-${level.id}`}>
+            <div className="drill-level-head">
+              <h2 id={`level-${level.id}`}>
+                Level {i + 1}: {level.title}
+              </h2>
+              <span className={passed === levelDrills.length ? "done" : undefined}>
+                {passed} of {levelDrills.length} passed
+              </span>
+            </div>
+            <p className="muted">
+              {level.summary} Goal: {level.goalWpm} WPM.
+            </p>
+            <div className="lesson-grid">
+              {levelDrills.map((d) => {
+                const best = bestWpm(resultsOf(d));
+                const done = isPassed(resultsOf(d), level.goalWpm);
                 return (
                   <Link key={d.slug} to={`/typing/${d.slug}`} className="lesson-card">
                     <h3>{d.title}</h3>
                     <p className="lesson-summary">{d.summary}</p>
-                    <p className={`drill-best${best === null ? "" : " done"}`}>
-                      {best === null ? "No result yet" : `Best: ${best} WPM`}
+                    <p className={`drill-best${done ? " done" : ""}`}>
+                      {best === null ? "Not passed yet" : `${done ? "Passed" : "Not passed yet"}, best ${best} WPM`}
                     </p>
                   </Link>
                 );
               })}
-          </div>
-        </section>
-      ))}
+            </div>
+          </section>
+        );
+      })}
     </div>
   );
-}
-
-/** Only accurate runs count, so rushing never sets a record. */
-function bestWpm(results: { wpm: number; accuracy: number }[]): number | null {
-  const accurate = results.filter((r) => r.accuracy >= TARGET_ACCURACY);
-  return accurate.length ? Math.max(...accurate.map((r) => r.wpm)) : null;
 }
 
 export function TypingDrillPage() {
@@ -94,6 +104,9 @@ function DrillRun({ drill, onRestart }: RunProps) {
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   const finished = isFinished(session);
+  const level = levelOf(drill);
+  const passed = isPassed([stats], level.goalWpm);
+  const showGuide = level.guide === "always" || (level.guide === "after-mistake" && session.wrong);
   const nextDrill = drills[drills.indexOf(drill) + 1];
 
   // Before paint, so a key pressed as soon as the drill appears is not lost.
@@ -144,12 +157,12 @@ function DrillRun({ drill, onRestart }: RunProps) {
   return (
     <div className="page typing-page">
       <p className="lesson-eyebrow">
-        <Link to="/typing">Typing tutor</Link>
+        <Link to="/typing">Typing tutor</Link> · {level.title}
       </p>
       <h1>{drill.title}</h1>
       <p className="typing-help">
         Press <kbd>i</kbd> to start typing and <kbd>Esc</kbd> to pause. After a wrong key, just press
-        the right one.
+        the right one. Goal: {level.goalWpm} WPM with {TARGET_ACCURACY}% accuracy.
       </p>
 
       <div className={`editor-wrap typing-editor ${mode}`}>
@@ -224,9 +237,11 @@ function DrillRun({ drill, onRestart }: RunProps) {
             </div>
           </div>
           <p>
-            {stats.accuracy >= TARGET_ACCURACY
-              ? "Accurate. Now try it a little faster."
-              : `Slow down a little: aim for ${TARGET_ACCURACY}% accuracy first.`}
+            {passed
+              ? `Passed! The ${level.title} goal is ${level.goalWpm} WPM.`
+              : stats.accuracy < TARGET_ACCURACY
+                ? `Slow down a little: aim for ${TARGET_ACCURACY}% accuracy first.`
+                : `Accurate. Reach ${level.goalWpm} WPM to pass.`}
           </p>
           {stats.accuracy < 100 && (
             <p>
@@ -257,7 +272,7 @@ function DrillRun({ drill, onRestart }: RunProps) {
               New text
             </button>
           </div>
-          <KeyboardGuide next={session.text[session.pos]} />
+          {showGuide && <KeyboardGuide next={session.text[session.pos]} />}
         </>
       )}
     </div>

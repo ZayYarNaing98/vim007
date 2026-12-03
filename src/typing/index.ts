@@ -1,9 +1,19 @@
 import data from "./drills.json";
 
+export type Level = {
+  id: string;
+  title: string;
+  summary: string;
+  /** Speed needed to pass a drill of this level. */
+  goalWpm: number;
+  /** When the on-screen keyboard helps. */
+  guide: "always" | "after-mistake" | "never";
+};
+
 export type Drill = {
   slug: string;
   title: string;
-  group: string;
+  level: string;
   summary: string;
   /** Placed between items: a space for words, a line break for whole lines. */
   separator: string;
@@ -12,9 +22,14 @@ export type Drill = {
   items: string[];
 };
 
-export const drills: Drill[] = data;
+export const levels = data.levels as Level[];
 
-export const drillGroups = [...new Set(drills.map((d) => d.group))];
+/** In order of difficulty: all drills of one level, then the next. */
+export const drills: Drill[] = data.drills;
+
+export function levelOf(drill: Drill): Level {
+  return levels.find((l) => l.id === drill.level)!;
+}
 
 export function getDrill(slug: string): Drill | undefined {
   return drills.find((d) => d.slug === slug);

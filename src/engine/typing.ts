@@ -68,6 +68,17 @@ export function typingStats(s: TypingSession, now: number) {
   };
 }
 
+/** Fastest accurate run, so rushing never sets a record; null without one. */
+export function bestWpm(results: { wpm: number; accuracy: number }[]): number | null {
+  const accurate = results.filter((r) => r.accuracy >= TARGET_ACCURACY);
+  return accurate.length ? Math.max(...accurate.map((r) => r.wpm)) : null;
+}
+
+/** A drill is passed by one run that is both accurate and as fast as its level asks. */
+export function isPassed(results: { wpm: number; accuracy: number }[], goalWpm: number): boolean {
+  return (bestWpm(results) ?? 0) >= goalWpm;
+}
+
 /** The characters missed most often, worst first. */
 export function hardestKeys(s: TypingSession, limit = 5): string[] {
   return Object.entries(s.misses)

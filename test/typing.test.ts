@@ -1,9 +1,13 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { hardestKeys, isFinished, pause, startSession, typeChar, typingStats } from "../src/engine/typing.ts";
+import { bestWpm, hardestKeys, isFinished, isPassed, pause, startSession, typeChar, typingStats } from "../src/engine/typing.ts";
 
-const drills: { slug: string; items: string[]; count: number }[] = JSON.parse(
+type Data = {
+  levels: { id: string; goalWpm: number }[];
+  drills: { slug: string; level: string; items: string[]; count: number }[];
+};
+const { levels, drills }: Data = JSON.parse(
   readFileSync(new URL("../src/typing/drills.json", import.meta.url), "utf8")
 );
 
@@ -41,6 +45,22 @@ test("Enter skips the indentation of the next line", () => {
   for (const c of "{\na") s = typeChar(s, c, 1);
   assert.ok(isFinished(s));
   assert.equal(s.correct, 3);
+});
+
+test("passing needs speed and accuracy in the same run", () => {
+  const sloppy = { wpm: 60, accuracy: 94 };
+  const slow = { wpm: 24, accuracy: 100 };
+  assert.equal(bestWpm([sloppy]), null);
+  assert.equal(bestWpm([sloppy, slow]), 24);
+  assert.equal(isPassed([sloppy, slow], 25), false);
+  assert.equal(isPassed([sloppy, slow, { wpm: 25, accuracy: 95 }], 25), true);
+});
+
+test("levels get harder, and drills are listed in level order", () => {
+  for (let i = 1; i < levels.length; i++) assert.ok(levels[i].goalWpm > levels[i - 1].goalWpm);
+  assert.deepEqual([...new Set(drills.map((d) => d.level))], levels.map((l) => l.id));
+  const order = drills.map((d) => levels.findIndex((l) => l.id === d.level));
+  assert.deepEqual(order, [...order].sort());
 });
 
 test("drills can be typed on a US keyboard and have enough items", () => {

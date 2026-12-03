@@ -16,7 +16,7 @@ const lessons = readdirSync(join(root, "src/lessons"))
   .map((f) => JSON.parse(readFileSync(join(root, "src/lessons", f), "utf8")))
   .sort((a, b) => a.order - b.order);
 
-const drills = JSON.parse(readFileSync(join(root, "src/typing/drills.json"), "utf8"));
+const { levels, drills } = JSON.parse(readFileSync(join(root, "src/typing/drills.json"), "utf8"));
 
 const totalExercises = lessons.reduce((n, l) => n + l.exercises.length, 0);
 const description = `Learn Vim in your browser with a real editor: ${lessons.length} lessons and ${totalExercises} hands-on exercises with instant feedback, keystroke-efficiency ranks, and progress tracking. Free, no signup, no backend.`;
@@ -60,7 +60,7 @@ ${lessons
 ## Pages
 
 - [Home](${SITE}/): lesson list with completion status
-- [Typing tutor](${SITE}/typing): ${drills.length} touch-typing drills, from the home row to Vim commands, shell lines and code
+- [Typing tutor](${SITE}/typing): ${drills.length} touch-typing drills in ${levels.length} levels, from the home row to Vim commands, shell lines and code
 - [Progress](${SITE}/progress): per-skill proficiency and practice suggestions
 - [Vim Quiz](https://quiz.zayarnaing.com): companion app with free public quizzes on these lessons
 
@@ -88,14 +88,20 @@ writeFileSync(
 mkdirSync(join(dist, "md/typing"), { recursive: true });
 writeFileSync(
   join(dist, "md/typing.md"),
-  `# Vim TypeTutor — Typing tutor\n\nTouch-typing drills that measure words per minute and accuracy. Press i to type and Esc to pause, as in Vim.\n\n${drills
-    .map((d) => `- [${d.title}](${SITE}/typing/${d.slug}): ${d.summary}`)
-    .join("\n")}\n`
+  `# Vim TypeTutor — Typing tutor\n\nTouch-typing drills that measure words per minute and accuracy. Press i to type and Esc to pause, as in Vim.\n\nTo pass a drill, reach its level's speed with at least 95% accuracy.\n\n${levels
+    .map(
+      (l, i) =>
+        `## Level ${i + 1}: ${l.title} (${l.goalWpm} WPM)\n\n${l.summary}\n\n${drills
+          .filter((d) => d.level === l.id)
+          .map((d) => `- [${d.title}](${SITE}/typing/${d.slug}): ${d.summary}`)
+          .join("\n")}`
+    )
+    .join("\n\n")}\n`
 );
 for (const d of drills) {
   writeFileSync(
     join(dist, "md/typing", `${d.slug}.md`),
-    `# Typing drill: ${d.title}\n\n> ${d.summary}\n\nEach run picks ${d.count} of these at random:\n\n\`\`\`text\n${d.items.join("\n")}\n\`\`\`\n\n[Type this drill](${SITE}/typing/${d.slug})\n`
+    `# Typing drill: ${d.title}\n\n> ${d.summary}\n\nLevel: ${levels.find((l) => l.id === d.level).title}. Each run picks ${d.count} of these at random:\n\n\`\`\`text\n${d.items.join("\n")}\n\`\`\`\n\n[Type this drill](${SITE}/typing/${d.slug})\n`
   );
 }
 for (const l of lessons) {

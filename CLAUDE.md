@@ -18,7 +18,7 @@ npm test         # typing engine and drills (node:test)
 - `src/pages/Lesson.tsx` — the tutor loop. Editor callbacks use refs (`keystrokesRef`, `solvedRef`, `modeRef`, `lastStateRef`) to avoid stale closures. Mode changes re-run the goal check because `Esc` produces no document update.
 - `src/lessons/*.json` — lesson data; registered in `src/lessons/index.ts`.
 - `src/storage/` — `ProgressStorage` interface + localStorage impl. All persistence goes through the interface so a backend can be added later by writing one new implementation.
-- `src/pages/Typing.tsx` — the typing tutor. Rules are pure functions in `src/engine/typing.ts`; drills are in `src/typing/drills.json`, which `scripts/agentify.mjs` also reads.
+- `src/pages/Typing.tsx` — the typing tutor. Rules are pure functions in `src/engine/typing.ts`; levels and drills are in `src/typing/drills.json`, which `scripts/agentify.mjs` also reads.
 - `src/engine/scoring.ts` — S/A/B/C ranks vs par; per-category proficiency with daily decay.
 
 ## Conventions

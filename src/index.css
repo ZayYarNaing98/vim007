@@ -1008,11 +1008,36 @@ main {
 
 /* ---------- typing tutor ---------- */
 
-.drill-group {
-  margin-bottom: 2.5rem;
+.drill-level {
+  margin-bottom: 3rem;
 }
 
-.drill-group .lesson-card h3 {
+.drill-level-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.drill-level-head h2 {
+  margin: 0;
+}
+
+.drill-level-head span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.drill-level-head .done {
+  color: var(--green);
+}
+
+.drill-level > .muted {
+  margin: 0.4rem 0 1.25rem;
+}
+
+.drill-level .lesson-card h3 {
   margin: 0 0 0.35rem;
   font-family: var(--font-sans);
   font-size: 1.15rem;

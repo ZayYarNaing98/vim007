@@ -45,7 +45,15 @@ src/
 
 `/typing` has touch-typing drills, from the home row to Vim commands, shell lines and code. `i` starts and `Esc` pauses, as in Vim. A wrong key is counted and the cursor waits for the right one. Only runs with at least 95% accuracy set a best speed.
 
-The drills are in `src/typing/drills.json` and the rules in `src/engine/typing.ts`, tested with `npm test` (Node 22.18 or later). The on-screen keyboard shows the US layout.
+| Level | Text | Goal | On-screen keyboard |
+| --- | --- | --- | --- |
+| Beginner | Keyboard rows, short words | 15 WPM | Always |
+| Intermediate | Sentences, symbols, Vim commands | 25 WPM | After a wrong key |
+| Advanced | Shell, code, patterns, paragraphs | 40 WPM | Never |
+
+A drill is passed by one run that reaches the goal with at least 95% accuracy. All levels are open from the start.
+
+The levels and drills are in `src/typing/drills.json` and the rules in `src/engine/typing.ts`, tested with `npm test` (Node 22.18 or later). The on-screen keyboard shows the US layout.
 
 ## Vim Quiz
 
