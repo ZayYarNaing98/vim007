@@ -63,6 +63,10 @@ The levels and drills are in `src/typing/drills.json` and the rules in `src/engi
 
 Create `src/lessons/NN-name.json` following the schema in `src/lessons/types.ts`, then register it in `src/lessons/index.ts`. Verify `goal.cursor` positions by playing the exercise yourself — Vim's normal-mode cursor sits *on* a character.
 
+## Pull requests
+
+`main` only accepts pull requests, and the check "Test, lint and build" (`.github/workflows/ci.yml`) must pass first.
+
 ## Deploy
 
 Pushing a `production-*` tag deploys to Cloudflare Workers via GitHub Actions (`.github/workflows/deploy.yml`). The app is served at `https://vim.zayarnaing.com` (a Workers custom domain); the `workers.dev` URL stays on and redirects its pages there.
