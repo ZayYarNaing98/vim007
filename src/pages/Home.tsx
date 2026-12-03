@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { lessons } from "../lessons";
 import { LessonIcon } from "../components/LessonIcon";
+import { QUIZ_URL } from "../quiz";
 import { useAppStore } from "../store/useAppStore";
 
 export function HomePage() {
@@ -64,6 +65,16 @@ export function HomePage() {
         <div className="progress-track">
           <div className="progress-fill" style={{ width: `${percent}%` }} />
         </div>
+      </div>
+
+      <div className="quiz-card">
+        <div>
+          <h2>Test what you know</h2>
+          <p>Vim Quiz has short quizzes on these lessons. Play alone, or live with a group.</p>
+        </div>
+        <a href={QUIZ_URL} className="btn btn-primary">
+          Open Vim Quiz
+        </a>
       </div>
 
       <div className="lesson-grid">

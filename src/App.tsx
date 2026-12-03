@@ -4,6 +4,7 @@ import { HomePage } from "./pages/Home";
 import { LessonPage } from "./pages/Lesson";
 import { ProgressPage } from "./pages/Progress";
 import { LessonSidebar } from "./components/LessonSidebar";
+import { QUIZ_URL } from "./quiz";
 import { useThemeStore } from "./store/useThemeStore";
 
 /** Remount the tutor loop per lesson so exercise state never leaks across lessons. */
@@ -50,6 +51,7 @@ function Shell() {
               Lessons
             </NavLink>
             <NavLink to="/progress">Progress</NavLink>
+            <a href={QUIZ_URL}>Quiz</a>
           </nav>
           <div className="header-right">
             <button
