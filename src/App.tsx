@@ -52,8 +52,8 @@ function Shell() {
               Lessons
             </NavLink>
             <NavLink to="/typing">Typing</NavLink>
-            <NavLink to="/progress">Progress</NavLink>
             <a href={QUIZ_URL}>Quiz</a>
+            <NavLink to="/progress">Progress</NavLink>
           </nav>
           <div className="header-right">
             <button
