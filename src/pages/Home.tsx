@@ -70,7 +70,7 @@ export function HomePage() {
       <div className="quiz-card">
         <div>
           <h2>Test what you know</h2>
-          <p>Vim Quiz has short quizzes on these lessons. Play alone, or live with a group.</p>
+          <p>Vim Quiz has short, free quizzes on these lessons, with no sign-up.</p>
         </div>
         <a href={QUIZ_URL} className="btn btn-primary">
           Open Vim Quiz
