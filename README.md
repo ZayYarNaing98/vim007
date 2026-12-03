@@ -80,3 +80,7 @@ Pushing a `production-*` tag deploys to Cloudflare Workers via GitHub Actions (`
 - [ ] Drill mode with randomized exercise templates
 - [ ] Speed drills with timers
 - [ ] Optional backend (accounts, sync) via a second `ProgressStorage` implementation
+
+## License
+
+[MIT](LICENSE)
