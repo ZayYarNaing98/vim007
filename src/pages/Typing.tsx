@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { KeyboardGuide } from "../components/KeyboardGuide";
 import {
@@ -96,7 +96,8 @@ function DrillRun({ drill, onRestart }: RunProps) {
   const finished = isFinished(session);
   const nextDrill = drills[drills.indexOf(drill) + 1];
 
-  useEffect(() => {
+  // Before paint, so a key pressed as soon as the drill appears is not lost.
+  useLayoutEffect(() => {
     window.scrollTo(0, 0);
     inputRef.current?.focus({ preventScroll: true });
   }, []);
