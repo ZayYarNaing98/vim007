@@ -1006,6 +1006,153 @@ main {
   margin: 3rem auto 0;
 }
 
+/* ---------- typing tutor ---------- */
+
+.drill-group {
+  margin-bottom: 2.5rem;
+}
+
+.drill-group .lesson-card h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  color: var(--text-strong);
+}
+
+.drill-best {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.drill-best.done {
+  color: var(--green);
+}
+
+.lesson-eyebrow a,
+.page .muted a {
+  color: inherit;
+}
+
+.typing-help {
+  margin: 0 0 1.5rem;
+}
+
+.typing-editor:focus-within {
+  border-color: var(--accent);
+}
+
+.typing-text {
+  margin: 0;
+  padding: 1.5rem;
+  min-height: 9rem;
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  color: var(--text);
+}
+
+.typing-text .typed {
+  color: var(--green);
+}
+
+.typing-text .missed {
+  color: var(--yellow);
+  text-decoration: underline;
+}
+
+.typing-text .line-end {
+  opacity: 0.5;
+}
+
+/* Block cursor in Normal mode, bar in Insert mode, as in Vim. */
+.typing-text .cursor {
+  background: var(--mode-normal);
+  color: #000000;
+}
+
+.typing-editor.insert .cursor {
+  background: var(--accent-soft);
+  color: var(--text-strong);
+  box-shadow: -2px 0 0 var(--accent);
+}
+
+.typing-editor.insert .cursor.wrong {
+  background: var(--red);
+  color: var(--bg-editor);
+  box-shadow: none;
+}
+
+/* Receives the keys. It covers the text so a tap opens a phone's keyboard. */
+.typing-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: none;
+  resize: none;
+  font-size: 16px;
+  cursor: default;
+}
+
+.typing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0 2rem;
+}
+
+.typing-result {
+  text-align: center;
+}
+
+.keyboard-guide p {
+  margin: 0 0 0.75rem;
+  text-align: center;
+}
+
+.guide-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-bottom: 0.3rem;
+}
+
+.guide-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid var(--kbd-border);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.guide-key.wide {
+  width: 5rem;
+}
+
+.guide-key.space {
+  width: 17rem;
+}
+
+/* The ridges on F and J. */
+.guide-key.bump {
+  box-shadow: inset 0 -3px 0 var(--text-muted);
+}
+
+.guide-key.next {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
 /* ---------- progress page ---------- */
 
 .stats-row {
@@ -1141,6 +1288,16 @@ main {
     padding: 0 0.6rem;
   }
 
+  /* Phones show their own keyboard. */
+  .keyboard-guide {
+    display: none;
+  }
+
+  .typing-text {
+    padding: 1rem;
+    font-size: 1.1rem;
+  }
+
   .hero {
     margin: 1.4rem 0 1.5rem;
   }
@@ -1198,6 +1355,20 @@ main {
 @media (max-width: 480px) {
   .brand-name {
     display: none;
+  }
+
+  .app-header-inner {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .main-nav {
+    justify-content: center;
+    gap: 0;
+  }
+
+  .main-nav a {
+    padding: 0 0.45rem;
+    font-size: 0.8rem;
   }
 
   .lesson-card {

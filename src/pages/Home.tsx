@@ -69,6 +69,16 @@ export function HomePage() {
 
       <div className="quiz-card">
         <div>
+          <h2>Type without looking down</h2>
+          <p>Practise the keyboard with Vim commands, shell lines and code.</p>
+        </div>
+        <Link to="/typing" className="btn btn-primary">
+          Open typing tutor
+        </Link>
+      </div>
+
+      <div className="quiz-card">
+        <div>
           <h2>Test what you know</h2>
           <p>Vim Quiz has short, free quizzes on these lessons, with no sign-up.</p>
         </div>

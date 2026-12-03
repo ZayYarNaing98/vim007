@@ -6,6 +6,14 @@ export type Attempt = {
   at: string; // ISO date
 };
 
+export type TypingResult = {
+  drill: string; // drill slug
+  wpm: number;
+  accuracy: number; // 0–100
+  durationMs: number;
+  at: string; // ISO date
+};
+
 export type SkillProgress = {
   category: string;
   proficiency: number; // 0–100
@@ -21,4 +29,6 @@ export interface ProgressStorage {
   saveAttempt(attempt: Attempt): Promise<void>;
   getAttempts(exerciseId?: string): Promise<Attempt[]>;
   getCompletedExercises(): Promise<string[]>;
+  saveTypingResult(result: TypingResult): Promise<void>;
+  getTypingResults(): Promise<TypingResult[]>;
 }

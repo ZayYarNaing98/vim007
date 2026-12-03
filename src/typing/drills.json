@@ -1,0 +1,108 @@
+[
+  {
+    "slug": "home-row",
+    "title": "Home row",
+    "group": "Keys",
+    "summary": "Where your fingers rest, and where h j k l live.",
+    "separator": " ",
+    "count": 22,
+    "items": ["hjkl", "jk", "kj", "lh", "jjj", "kkk", "ask", "dad", "sad", "fall", "hall", "glad", "flask", "half", "shall", "dash", "flag", "hash", "gas", "lad", "salad", "glass", "flash", "slash", "adds", "lags", "jag", "halls", "falls", "gash"]
+  },
+  {
+    "slug": "top-row",
+    "title": "Top row",
+    "group": "Keys",
+    "summary": "Reach up from the home row and come straight back.",
+    "separator": " ",
+    "count": 20,
+    "items": ["write", "quit", "type", "query", "your", "just", "wire", "word", "line", "edit", "true", "file", "route", "put", "yank", "power", "quiet", "repeat", "regular", "pipe", "shift", "tree", "further", "support", "reply", "output", "export", "poetry", "pair", "split"]
+  },
+  {
+    "slug": "bottom-row",
+    "title": "Bottom row",
+    "group": "Keys",
+    "summary": "The awkward reaches: z x c v b n m.",
+    "separator": " ",
+    "count": 20,
+    "items": ["zoom", "next", "move", "vim", "buffer", "macro", "column", "visual", "block", "cabin", "mix", "zebra", "number", "combine", "exact", "voice", "box", "cancel", "maximum", "verb", "bronze", "invoke", "convex", "bench", "click", "nvim", "bzip", "command", "recent", "minimum"]
+  },
+  {
+    "slug": "numbers-symbols",
+    "title": "Numbers and symbols",
+    "group": "Keys",
+    "summary": "The keys code and Vim both lean on.",
+    "separator": " ",
+    "count": 18,
+    "items": ["()", "{}", "[]", "<>", "\"\"", "''", "$0", "^$", "%", "#42", "&&", "||", "!=", "==", "+=", "->", "=>", "/*", "*/", "~/", "../", "@a", "\"0", "a_b", "x-1", "3.14", "8080", "1024", "127", "50%", "a;b", "`x`", "\\n", "?:"]
+  },
+  {
+    "slug": "vim-motions",
+    "title": "Vim motions",
+    "group": "Vim",
+    "summary": "Type the motions until they need no thought.",
+    "separator": " ",
+    "count": 20,
+    "items": ["w", "b", "e", "ge", "W", "B", "E", "0", "^", "$", "gg", "G", "f(", "t;", "F\"", "T,", "{", "}", "%", "5j", "3w", "10k", "42G", "H", "M", "L", "n", "N", "*", "#", "/foo", "?bar", "''", "`a", "g_"]
+  },
+  {
+    "slug": "vim-edits",
+    "title": "Operators and text objects",
+    "group": "Vim",
+    "summary": "ciw, da( and friends, as your fingers will meet them.",
+    "separator": " ",
+    "count": 18,
+    "items": ["dw", "dd", "D", "cw", "cc", "C", "yy", "p", "P", "x", "ciw", "daw", "yiw", "ci\"", "di(", "ca{", "ya[", "dit", "cat", "dap", "yip", "3dd", "d2w", "c3w", "dt)", "ct,", "df;", "gUiw", "guu", "g~w", ">>", "<<", "=ip", "vip", "viw", "qa", "@a", "@@", "\"ayy", "\"ap", "J", "rx"]
+  },
+  {
+    "slug": "ex-commands",
+    "title": "Command line",
+    "group": "Vim",
+    "summary": "Saving, splitting and replacing, one line at a time.",
+    "separator": "\n",
+    "count": 7,
+    "items": [":w", ":wq", ":q!", ":x", ":e src/main.ts", ":vsplit README.md", ":split", ":%s/old/new/g", ":%s/foo/bar/gc", ":s/cat/dog/", ":g/TODO/d", ":v/error/d", ":set number", ":set relativenumber", ":set ignorecase smartcase", ":10,20d", ":5,8m 0", ":%!sort", ":r !date", ":help text-objects", ":bnext", ":ls", ":nohlsearch", ":'<,'>normal A;", ":earlier 5m"]
+  },
+  {
+    "slug": "shell",
+    "title": "Shell commands",
+    "group": "Real text",
+    "summary": "Pipes, flags and paths from everyday Linux work.",
+    "separator": "\n",
+    "count": 5,
+    "items": ["ls -la ~/projects", "grep -rn \"TODO\" src/", "find . -name \"*.log\" -delete", "git commit -m \"Fix the typo\"", "git log --oneline | head -20", "tail -f /var/log/syslog", "chmod 755 deploy.sh", "ps aux | grep nginx", "tar -xzf backup.tar.gz", "ssh user@example.com", "du -sh * | sort -h", "sed -i 's/foo/bar/g' notes.txt", "cat data.csv | cut -d, -f2 | sort | uniq -c", "export EDITOR=vim", "echo $PATH", "mkdir -p src/{lib,bin}"]
+  },
+  {
+    "slug": "code",
+    "title": "Code",
+    "group": "Real text",
+    "summary": "Whole functions. Indentation is filled in for you.",
+    "separator": "\n",
+    "count": 1,
+    "items": [
+      "function sum(numbers) {\n  let total = 0;\n  for (const n of numbers) {\n    total += n;\n  }\n  return total;\n}",
+      "def count_words(path):\n    with open(path) as f:\n        words = f.read().split()\n    return len(words)",
+      "const names = users\n  .filter((u) => u.active)\n  .map((u) => u.name.trim())\n  .sort();",
+      "for file in *.txt; do\n  if [ -s \"$file\" ]; then\n    wc -l \"$file\"\n  fi\ndone",
+      "int max(int a, int b) {\n    if (a > b) {\n        return a;\n    }\n    return b;\n}",
+      "set number\nset expandtab\nset shiftwidth=2\nlet mapleader = \" \"\nnnoremap <leader>w :w<CR>"
+    ]
+  },
+  {
+    "slug": "sentences",
+    "title": "Sentences",
+    "group": "Real text",
+    "summary": "Plain prose, for building steady speed.",
+    "separator": " ",
+    "count": 3,
+    "items": [
+      "Most of your time in an editor goes into reading and changing text, not typing new text.",
+      "Keep your fingers on the home row and let the small motions do the work.",
+      "A good edit is one you can repeat with a single dot.",
+      "Accuracy comes first, because every mistake costs more time than a slow key.",
+      "Press Escape as soon as you stop typing, and Normal mode becomes your resting place.",
+      "Commands read like short sentences: delete a word, change inside quotes, yank a paragraph.",
+      "Practise for ten minutes a day, and the keys will fade from your mind.",
+      "Look at the screen, not at your hands."
+    ]
+  }
+]
