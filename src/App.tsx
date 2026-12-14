@@ -1,25 +1,51 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { BrowserRouter, NavLink, Route, Routes, useLocation, useParams } from "react-router-dom";
+import { localDay } from "./engine/activity";
+import { PracticePage } from "./pages/Practice";
 import { HomePage } from "./pages/Home";
-import { LessonPage } from "./pages/Lesson";
+import { useAppStore } from "./store/useAppStore";
 import { ProgressPage } from "./pages/Progress";
 import { TypingDrillPage, TypingPage } from "./pages/Typing";
 import { LessonSidebar } from "./components/LessonSidebar";
 import { QUIZ_URL } from "./quiz";
 import { useThemeStore } from "./store/useThemeStore";
 
+const PracticeSession = lazy(() => import("./pages/PracticeSession"));
+const CheatSheet = lazy(() => import("./pages/CheatSheet"));
+const LessonPage = lazy(() => import("./pages/Lesson"));
+
 /** Remount the tutor loop per lesson so exercise state never leaks across lessons. */
 function LessonRoute() {
   const { slug } = useParams<{ slug: string }>();
-  return <LessonPage key={slug} />;
+  const { search } = useLocation();
+  return <LessonPage key={slug + search} />;
 }
 
 function Shell() {
+  const [day, setDay] = useState(() => localDay(new Date()));
+  const ready = useAppStore((s) => s.ready);
+  const refresh = useAppStore((s) => s.refresh);
+  useEffect(() => {
+    void refresh();
+    const now = new Date();
+    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const timer = window.setTimeout(() => setDay(localDay(new Date())), midnight.getTime() - now.getTime());
+    window.addEventListener("storage", refresh);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("storage", refresh);
+    };
+  }, [refresh, day]);
   const theme = useThemeStore((s) => s.theme);
   const toggleTheme = useThemeStore((s) => s.toggleTheme);
   const { pathname } = useLocation();
   const onLesson = pathname.startsWith("/lesson/");
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    setMenuOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -51,6 +77,8 @@ function Shell() {
             <NavLink to="/" end className={({ isActive }) => (isActive || onLesson ? "active" : "")}>
               Lessons
             </NavLink>
+            <NavLink to="/practice">Practice</NavLink>
+            <NavLink to="/cheat-sheet">Cheat sheet</NavLink>
             <NavLink to="/typing">Typing</NavLink>
             <a href={QUIZ_URL}>Quiz</a>
             <NavLink to="/progress">Progress</NavLink>
@@ -84,13 +112,20 @@ function Shell() {
           </>
         )}
         <main>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/lesson/:slug" element={<LessonRoute />} />
-            <Route path="/typing" element={<TypingPage />} />
-            <Route path="/typing/:slug" element={<TypingDrillPage />} />
-            <Route path="/progress" element={<ProgressPage />} />
-          </Routes>
+          <Suspense fallback={<p role="status">Loading…</p>}>
+            {ready && (
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/lesson/:slug" element={<LessonRoute />} />
+                <Route path="/practice" element={<PracticePage />} />
+                <Route path="/practice/:mode" element={<PracticeSession key={pathname === "/practice/daily" ? day : pathname} />} />
+                <Route path="/cheat-sheet" element={<CheatSheet />} />
+                <Route path="/typing" element={<TypingPage />} />
+                <Route path="/typing/:slug" element={<TypingDrillPage />} />
+                <Route path="/progress" element={<ProgressPage key={day} />} />
+              </Routes>
+            )}
+          </Suspense>
         </main>
       </div>
     </>

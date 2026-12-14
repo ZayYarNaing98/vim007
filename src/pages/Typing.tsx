@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { KeyboardGuide } from "../components/KeyboardGuide";
 import {
@@ -17,11 +17,6 @@ import { type Drill, drillText, drills, getDrill, levelOf, levels } from "../typ
 
 export function TypingPage() {
   const results = useAppStore((s) => s.typingResults);
-  const refresh = useAppStore((s) => s.refresh);
-
-  useEffect(() => {
-    void refresh();
-  }, [refresh]);
 
   return (
     <div className="page">

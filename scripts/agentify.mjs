@@ -2,23 +2,22 @@
 // Generates dist/llms.txt and dist/sitemap.xml from the lesson data, and
 // injects JSON-LD plus a static, crawlable snapshot of the Home page into
 // dist/index.html (React's createRoot replaces it on mount).
-import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readLessons } from "./lesson-data.ts";
+import { modes } from "../src/practice/modes.ts";
+import { commands } from "../src/lessons/commands.ts";
 import { createHash } from "node:crypto";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const SITE = "https://vim.zayarnaing.com";
 
-const lessons = readdirSync(join(root, "src/lessons"))
-  .filter((f) => /^\d+-.*\.json$/.test(f))
-  .map((f) => JSON.parse(readFileSync(join(root, "src/lessons", f), "utf8")))
-  .sort((a, b) => a.order - b.order);
-
+const { lessons, totalExercises } = readLessons(root);
+const sessions = Object.entries(modes);
 const { levels, drills } = JSON.parse(readFileSync(join(root, "src/typing/drills.json"), "utf8"));
 
-const totalExercises = lessons.reduce((n, l) => n + l.exercises.length, 0);
 const description = `Learn Vim in your browser with a real editor: ${lessons.length} lessons and ${totalExercises} hands-on exercises with instant feedback, keystroke-efficiency ranks, and progress tracking. Free, no signup, no backend.`;
 
 /* ---------- sitemap.xml ---------- */
@@ -26,6 +25,9 @@ const urls = [
   "/",
   "/typing",
   "/progress",
+  "/practice",
+  "/cheat-sheet",
+  ...sessions.map(([mode]) => `/practice/${mode}`),
   ...lessons.map((l) => `/lesson/${l.slug}`),
   ...drills.map((d) => `/typing/${d.slug}`),
 ];
@@ -45,8 +47,8 @@ Vim TypeTutor is a single-page web app (React + CodeMirror 6 with full Vim
 emulation). Each exercise drops the user into a real editor with a small task —
 move the cursor somewhere, transform the buffer — and validates the outcome,
 not the keystroke sequence, so any valid Vim solution counts. Solutions are
-ranked S/A/B/C by keystroke count against par. Every lesson ends with a free-key
-practice session. Progress is stored locally in the browser (no accounts).
+ranked S/A/B/C by keystroke count against par. Every lesson ends with a review
+session. Progress is stored locally in the browser (no accounts).
 
 ## Curriculum (${lessons.length} lessons, ${totalExercises} exercises)
 
@@ -61,7 +63,9 @@ ${lessons
 
 - [Home](${SITE}/): lesson list with completion status
 - [Typing tutor](${SITE}/typing): ${drills.length} touch-typing drills in ${levels.length} levels, from the home row to Vim commands, shell lines and code
-- [Progress](${SITE}/progress): per-skill proficiency and practice suggestions
+- [Practice](${SITE}/practice): daily and adaptive sessions, speed, golf, refactoring and free editing
+- [Cheat sheet](${SITE}/cheat-sheet): searchable Vim commands and interactive examples
+- [Progress](${SITE}/progress): activity, streaks, proficiency and practice suggestions
 - [Vim Quiz](https://quiz.zayarnaing.com): companion app with free public quizzes on these lessons
 
 ## Agent interface (all public, read-only, no auth)
@@ -83,8 +87,21 @@ mkdirSync(join(dist, "md/lesson"), { recursive: true });
 writeFileSync(join(dist, "md/index.md"), llms);
 writeFileSync(
   join(dist, "md/progress.md"),
-  `# Vim TypeTutor — Progress\n\nProgress is stored locally in the visitor's browser (localStorage); there is no server-side account. The Progress page shows per-skill proficiency with daily decay, and suggests what to practice next.\n\n[Open the app](${SITE}/progress)\n`
+  `# Vim TypeTutor — Progress\n\nProgress is stored locally in the visitor's browser (localStorage); there is no server-side account. The Progress page shows activity, streaks, skill proficiency and a link to Smart Practice.\n\n[Open the app](${SITE}/progress)\n`
 );
+mkdirSync(join(dist, "md/practice"), { recursive: true });
+const practiceLinks = sessions.map(([mode, { title, description }]) => {
+  const url = `${SITE}/practice/${mode}`;
+  writeFileSync(join(dist, "md/practice", `${mode}.md`),
+    `# ${title}\n\n${description}\n\n[Start practice](${url})\n`);
+  return `- [${title}](${url}) — ${description}`;
+});
+writeFileSync(join(dist, "md/practice.md"), `# Practice\n\n${practiceLinks.join("\n")}\n`);
+const examples = commands.map(([keys, description, id]) => {
+  const lesson = lessons.find((l) => l.exercises.some((e) => e.id === id));
+  return `- \`\` ${keys} \`\` — ${description}. [Try](${SITE}/lesson/${lesson.slug}?exercise=${id})`;
+});
+writeFileSync(join(dist, "md/cheat-sheet.md"), `# Vim cheat sheet\n\n${examples.join("\n")}\n`);
 mkdirSync(join(dist, "md/typing"), { recursive: true });
 writeFileSync(
   join(dist, "md/typing.md"),
@@ -275,7 +292,7 @@ writeFileSync(
 
 const skillMd = `---
 name: vim-typetutor
-description: Query the Vim TypeTutor curriculum (38 Vim lessons, 246 exercises) via its JSON API, MCP server, or Markdown content negotiation.
+description: Query the Vim TypeTutor curriculum (${lessons.length} Vim lessons, ${totalExercises} exercises) via its JSON API, MCP server, or Markdown content negotiation.
 ---
 
 # Using Vim TypeTutor as an agent
@@ -318,7 +335,7 @@ writeFileSync(
           name: "vim-typetutor",
           type: "skill",
           description:
-            "Query the Vim TypeTutor curriculum (38 Vim lessons, 246 exercises) via its JSON API, MCP server, or Markdown content negotiation.",
+            `Query the Vim TypeTutor curriculum (${lessons.length} Vim lessons, ${totalExercises} exercises) via its JSON API, MCP server, or Markdown content negotiation.`,
           url: `${SITE}/.well-known/agent-skills/vim-typetutor/SKILL.md`,
           sha256: createHash("sha256").update(skillMd).digest("hex"),
         },
@@ -422,7 +439,7 @@ ${lessons
   )
   .join("\n")}
       </ul>
-      <p><a href="/typing">Typing tutor</a> · <a href="/progress">Your progress</a> · <a href="https://github.com/ZayYarNaing98/vim007">Source on GitHub</a></p>
+      <p><a href="/practice">Practice</a> · <a href="/cheat-sheet">Cheat sheet</a> · <a href="/typing">Typing tutor</a> · <a href="/progress">Your progress</a> · <a href="https://github.com/ZayYarNaing98/vim007">Source on GitHub</a></p>
     </div>`;
 
 const indexPath = join(dist, "index.html");
@@ -437,5 +454,5 @@ html = html.replace(marker, `<div id="root">${staticHome}</div>`);
 writeFileSync(indexPath, html);
 
 console.log(
-  `agentify: sitemap.xml (${urls.length} urls), llms.txt, ${lessons.length + drills.length + 3} markdown pages, JSON-LD + static home injected`
+  `agentify: sitemap.xml (${urls.length} urls), llms.txt, ${urls.length} markdown pages, JSON-LD + static home injected`
 );

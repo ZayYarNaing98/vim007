@@ -1,14 +1,10 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
+import { Activity } from "../components/Activity";
 import { lessons } from "../lessons";
 import { useAppStore } from "../store/useAppStore";
 
 export function ProgressPage() {
-  const { completed, skills, totalAttempts, typingResults, refresh } = useAppStore();
-
-  useEffect(() => {
-    void refresh();
-  }, [refresh]);
+  const { completed, skills, attempts, typingResults } = useAppStore();
 
   const totalExercises = lessons.reduce((sum, l) => sum + l.exercises.length, 0);
   const weakest = skills[0];
@@ -27,14 +23,18 @@ export function ProgressPage() {
           <div className="stat-label">exercises completed</div>
         </div>
         <div className="stat-card">
-          <div className="stat-value">{totalAttempts}</div>
+          <div className="stat-value">{attempts.length}</div>
           <div className="stat-label">total attempts</div>
         </div>
       </div>
 
-      <h2>Skill proficiency</h2>
+      <Activity />
+      <div className="session-head">
+        <h2>Skill proficiency</h2>
+        <Link to="/practice/smart" className="btn btn-primary">Smart Practice →</Link>
+      </div>
       {skills.length === 0 ? (
-        <p className="muted">No attempts yet — complete some exercises first.</p>
+        <p className="muted">Complete a lesson exercise to see your skills here.</p>
       ) : (
         <>
           <div className="skill-bars">
@@ -50,7 +50,7 @@ export function ProgressPage() {
           </div>
           {weakest && weakest.proficiency < 80 && (
             <p className="practice-suggestion">
-              💡 Practice next: <strong>{weakest.category}</strong>
+              Practice next · <Link className="text-link" to="/practice/smart">{weakest.category} →</Link>
             </p>
           )}
         </>

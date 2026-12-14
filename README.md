@@ -13,11 +13,13 @@ Built from the implementation guide in `../documents/vim-typetutor-implementatio
 
 ## Run it
 
+Use Node 22.18 or later for native TypeScript support in the tests and build scripts.
+
 ```bash
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # production build in dist/
-npm test         # typing tutor tests
+npm test         # lessons, practice, scoring and typing
 ```
 
 ## How it works
@@ -26,19 +28,38 @@ npm test         # typing tutor tests
 2. The `VimEditor` component intercepts every keystroke, blocks keys not allowed in the exercise, and reports buffer/cursor changes.
 3. `checkGoal()` (`src/engine/goalChecker.ts`) runs on every editor update — outcomes are validated, not keystroke sequences, so any valid Vim solution counts.
 4. On success you get a rank (S/A/B/C) based on keystrokes vs par, and the attempt is saved.
-5. The Progress page shows per-skill proficiency (with daily decay), and suggests what to practice next.
+5. Continue learning opens the first unfinished exercise. Individual lessons also resume automatically. Use Reset exercise to start over or the navigation buttons to skip ahead. A lesson is complete once every exercise, including its practice rounds, has been solved.
+6. The searchable cheat sheet at `/cheat-sheet` opens examples with `/lesson/<slug>?exercise=<id>`. Maintain the reference in `src/lessons/commands.ts`.
+
+## Practice
+
+Open `/practice` to choose a mode. All progress uses the existing browser-local history. No account is needed.
+
+| Mode | How it works |
+| --- | --- |
+| Daily Challenge | Five guided exercises from five lessons rotate by local calendar day. Reopening the session resumes today's unsolved exercises. |
+| Smart Practice | A set of five prioritizes resets, over-par attempts and weaker skills. New learners start with Survival Basics. |
+| Speed Challenge | Solve short exercises in 60 seconds. Solutions advance automatically. Skipping or resetting keeps the clock running. |
+| Vim Golf | Six editing puzzles with a target buffer, a par score and a personal record for each hole. |
+| Refactoring | Six code changes covering renames, cleanup, guard clauses, endpoints, imports and declarations. |
+| Vim Playground | Free editing with a sample or a blank buffer. The text is discarded when leaving the page. |
+
+Daily, Smart and Speed exercises count toward lesson completion. Golf and refactoring have their own records. Resetting or navigating away with an exercise button after typing records an unsuccessful attempt. Untouched exercises do not count as attempts.
+
+`/progress` shows 18 weeks of activity. Each successful exercise or completed typing drill counts toward the local day's activity. The current streak stays active through the day after the latest practice. The longest streak uses the full history.
 
 ## Project structure
 
 ```
 src/
 ├── components/   VimEditor, VimStatusBar, InstructionPanel, FeedbackOverlay
-├── engine/       goalChecker, scoring (ranks + proficiency)
+├── engine/       goals, scoring, practice selection and streaks
+├── practice/     mode descriptions, challenges, timer and playground
 ├── lessons/      lesson JSON files + types + index
 ├── storage/      ProgressStorage interface + localStorage implementation
 ├── store/        Zustand store
 ├── typing/       typing drills
-└── pages/        Home (lesson list), Lesson (the tutor), Typing, Progress
+└── pages/        lessons, practice sessions, cheat sheet, typing and progress
 ```
 
 ## Phones
@@ -78,7 +99,7 @@ Pushing a `production-*` tag deploys to Cloudflare Workers via GitHub Actions (`
 ## Roadmap
 
 - [ ] Drill mode with randomized exercise templates
-- [ ] Speed drills with timers
+- [x] Speed drills with timers
 - [ ] Optional backend (accounts, sync) via a second `ProgressStorage` implementation
 
 ## License

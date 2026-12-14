@@ -190,7 +190,7 @@ export function VimEditor({
 
   // Keys typed into Vim's search/ex prompt (`/`, `:`) land on an <input>
   // in the editor's panel, outside contentDOM, so the domEventHandlers
-  // counter never sees them. Catch them here as they bubble.
+  // counter never sees them. Count them before Vim consumes Enter and closes the prompt.
   const handlePanelKeyDown = useCallback((event: React.KeyboardEvent) => {
     const target = event.target as HTMLElement;
     if (target.tagName !== "INPUT") return;
@@ -201,7 +201,7 @@ export function VimEditor({
   }, []);
 
   return (
-    <div onKeyDown={handlePanelKeyDown}>
+    <div onKeyDownCapture={handlePanelKeyDown}>
       <CodeMirror
         ref={editorRef}
         value={initialCode}

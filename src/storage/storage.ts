@@ -1,5 +1,7 @@
 export type Attempt = {
   exerciseId: string;
+  source?: "daily" | "smart" | "golf" | "refactor" | "speed";
+  runId?: string; // Groups attempts from a timed run.
   keystrokesUsed: number;
   durationMs: number;
   success: boolean;

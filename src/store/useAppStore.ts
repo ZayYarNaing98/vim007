@@ -2,13 +2,15 @@ import { create } from "zustand";
 import type { Attempt, SkillProgress, TypingResult } from "../storage/storage";
 import { localProgressStorage } from "../storage/localStorage";
 import { computeSkillProgress } from "../engine/scoring";
+import { byExercise } from "../lessons";
 
 const storage = localProgressStorage;
 
 type AppState = {
   completed: string[];
   skills: SkillProgress[];
-  totalAttempts: number;
+  attempts: Attempt[];
+  ready: boolean;
   typingResults: TypingResult[];
   refresh: () => Promise<void>;
   recordAttempt: (attempt: Attempt) => Promise<void>;
@@ -18,7 +20,8 @@ type AppState = {
 export const useAppStore = create<AppState>((set, get) => ({
   completed: [],
   skills: [],
-  totalAttempts: 0,
+  attempts: [],
+  ready: false,
   typingResults: [],
 
   refresh: async () => {
@@ -28,9 +31,10 @@ export const useAppStore = create<AppState>((set, get) => ({
       storage.getTypingResults(),
     ]);
     set({
-      completed,
-      skills: computeSkillProgress(attempts),
-      totalAttempts: attempts.length,
+      completed: completed.filter((id) => byExercise.has(id)),
+      skills: computeSkillProgress(attempts, byExercise),
+      attempts,
+      ready: true,
       typingResults,
     });
   },
