@@ -1,18 +1,13 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { lessons } from "../lessons";
+import { lessons, curriculum } from "../lessons";
 import { LessonIcon } from "../components/LessonIcon";
 import { QUIZ_URL } from "../quiz";
 import { useAppStore } from "../store/useAppStore";
 
 export function HomePage() {
   const completed = useAppStore((s) => s.completed);
-  const refresh = useAppStore((s) => s.refresh);
 
-  useEffect(() => {
-    void refresh();
-  }, [refresh]);
-
+  const next = curriculum.find(({ exercise }) => !completed.includes(exercise.id));
   const totalExercises = lessons.reduce((n, l) => n + l.exercises.length, 0);
   const doneExercises = lessons.reduce(
     (n, l) => n + l.exercises.filter((e) => completed.includes(e.id)).length,
@@ -64,6 +59,15 @@ export function HomePage() {
         </div>
         <div className="progress-track">
           <div className="progress-fill" style={{ width: `${percent}%` }} />
+        </div>
+        <div className="resume-actions">
+          {next ? (
+            <Link to={`/lesson/${next.lesson.slug}`} className="btn btn-primary">
+              {doneExercises ? "Continue learning" : "Start learning"} →
+            </Link>
+          ) : <strong>All lessons complete!</strong>}
+          {next && <span>{next.lesson.title} · {next.lesson.exercises.indexOf(next.exercise) + 1}/{next.lesson.exercises.length}</span>}
+          <Link className="text-link" to="/practice/daily">Daily Challenge →</Link>
         </div>
       </div>
 

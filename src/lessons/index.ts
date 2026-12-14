@@ -85,22 +85,10 @@ export function getLesson(slug: string): Lesson | undefined {
   return lessons.find((l) => l.slug === slug);
 }
 
-const exerciseCategory = new Map<string, string>();
-const exercisePar = new Map<string, number>();
-for (const lesson of lessons) {
-  for (const ex of lesson.exercises) {
-    exerciseCategory.set(ex.id, lesson.category);
-    exercisePar.set(ex.id, ex.parKeystrokes);
-  }
-}
-
-export function categoryOf(exerciseId: string): string {
-  return exerciseCategory.get(exerciseId) ?? "unknown";
-}
-
-export function parOf(exerciseId: string): number {
-  return exercisePar.get(exerciseId) ?? 1;
-}
+export const curriculum = lessons.flatMap((lesson) =>
+  lesson.exercises.map((exercise) => ({ lesson, exercise }))
+);
+export const byExercise = new Map(curriculum.map((item) => [item.exercise.id, item]));
 
 export const categories = [...new Set(lessons.map((l) => l.category))];
 

@@ -3,9 +3,8 @@ import { rankFor } from "../engine/scoring";
 type Props = {
   keystrokes: number;
   par: number;
-  isLastExercise: boolean;
-  /** The next exercise starts the end-of-lesson practice session. */
-  nextIsPractice?: boolean;
+  nextLabel: string;
+  best?: number;
   onRetry: () => void;
   onNext: () => void;
 };
@@ -20,8 +19,8 @@ const RANK_LABEL: Record<string, string> = {
 export function FeedbackOverlay({
   keystrokes,
   par,
-  isLastExercise,
-  nextIsPractice,
+  nextLabel,
+  best,
   onRetry,
   onNext,
 }: Props) {
@@ -35,17 +34,14 @@ export function FeedbackOverlay({
         <p className="feedback-stats">
           {keystrokes} keystroke{keystrokes === 1 ? "" : "s"} · par {par}
         </p>
+        {best !== undefined && <p className="feedback-stats">Personal best · {Math.min(best, keystrokes)} keys</p>}
         <p className="feedback-label">{RANK_LABEL[rank]}</p>
         <div className="feedback-actions">
           <button className="btn btn-ghost" onClick={onRetry}>
             Retry
           </button>
           <button className="btn btn-primary" onClick={onNext} autoFocus>
-            {isLastExercise
-              ? "Finish lesson"
-              : nextIsPractice
-                ? "Start practice →"
-                : "Next exercise →"}
+            {nextLabel}
           </button>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import type { CursorPos, Goal } from "../lessons/types";
 
-const normalize = (text: string) => text.replace(/\s+$/gm, "");
+const normalize = (text: string) => text.replace(/[ \t]+$/gm, "");
 
 export function checkGoal(
   goal: Goal,

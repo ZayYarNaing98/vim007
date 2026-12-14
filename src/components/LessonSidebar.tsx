@@ -16,13 +16,8 @@ type Props = {
 
 export function LessonSidebar({ open, onNavigate }: Props) {
   const completed = useAppStore((s) => s.completed);
-  const refresh = useAppStore((s) => s.refresh);
   const { pathname } = useLocation();
   const asideRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    void refresh();
-  }, [refresh]);
 
   // Keep the current lesson visible in the (independently scrolling) list.
   useEffect(() => {
